@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+</head>
+<body>
+    <table border="2px">
+        <tr>
+            <th>Name</th>
+            <th>Message</th>
+            <th>Create</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+             <%  for(let index of data){ %> 
+            <tr>
+            <td><%=index.name %></td>
+             <td><%=index.message %></td>
+             <td><a href="http://localhost:8080/user/create">Create</a></td>
+             <td>
+                <form action="/user/<%= index._id %>/edit" method="get">
+                <button type="submit">Edit</button>
+                </form>
+            </td>
+             <td>
+                <form action="/user/<%= index._id %>?_method=delete" method="post">
+                <button type="submit">Delete</button>
+                </form>
+            </td>
+              </tr>
+             <%  } %> 
+    </table>
+ 
+
+   
+</body>
+</html>
